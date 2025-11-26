@@ -1,0 +1,54 @@
+namespace BloodConnectJordan.Models
+{
+    public sealed class Campaign
+    {
+        public int CampaignId { get; private set; }
+        public string CampaignName { get; private set; }
+        public string Description { get; private set; }
+        public string Location { get; private set; }
+        public string[] RequiredBloodTypes { get; private set; }
+
+        public Campaign(int campaignId, string campaignName, string description, string location, string[] requiredBloodTypes)
+        {
+            if (campaignId <= 0) throw new ArgumentOutOfRangeException(nameof(campaignId));
+
+            CampaignName = ValidateString(campaignName, nameof(campaignName));
+            Description = ValidateString(description, nameof(description));
+            Location = ValidateString(location, nameof(location));
+            RequiredBloodTypes = ValidateBloodTypes(requiredBloodTypes);
+            CampaignId = campaignId;
+        }
+
+        public void UpdateName(string newName) => CampaignName = ValidateString(newName, nameof(newName));
+
+        public void UpdateDescription(string newDescription) => Description = ValidateString(newDescription, nameof(newDescription));
+
+        public void UpdateLocation(string newLocation) => Location = ValidateString(newLocation, nameof(newLocation));
+
+        public void UpdateRequiredBloodTypes(string[] newBloodTypes) => RequiredBloodTypes = ValidateBloodTypes(newBloodTypes);
+
+        private static string ValidateString(string value, string paramName)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException($"{paramName} cannot be empty.", paramName);
+
+            return value.Trim();
+        }
+
+        private static string[] ValidateBloodTypes(string[] bloodTypes)
+        {
+            if (bloodTypes == null || bloodTypes.Length == 0)
+                throw new ArgumentException("Required blood types cannot be null or empty.",
+            nameof(bloodTypes));
+            for (int i = 0; i < bloodTypes.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(bloodTypes[i]))
+                    throw new ArgumentException("Blood type entries cannot be empty.",
+                nameof(bloodTypes));
+                bloodTypes[i] = bloodTypes[i].Trim().ToUpperInvariant();
+            }
+            return bloodTypes;
+        }
+    }
+}
+
