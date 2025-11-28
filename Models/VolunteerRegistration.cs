@@ -5,6 +5,8 @@ namespace BloodConnectJordan.Models
         public int RegistrationId { get; private set; }
         public int UserId { get; private set; }
         public int CampaignId { get; private set; }
+        public User? User { get; set; } //Foreign key navigation property
+        public Campaign? Campaign { get; set; } //Foreign key navigation property
         public DateTime RegisteredAt { get; private set; }
         public string? Notes { get; private set; } = null;
         public VolunteerRegistration(int registrationId, int userId, int campaignId, string notes)
