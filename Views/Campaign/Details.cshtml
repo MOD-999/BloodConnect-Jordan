@@ -1,0 +1,34 @@
+@model BloodConnectJordan.Models.Campaign
+
+@{
+    ViewData["Title"] = "Campaign Details";
+}
+
+<div class="campaign-details">
+    <h1 class="detail-title">@Model.CampaignName</h1>
+
+    <div class="detail-section">
+        <p class="detail-label">Location</p>
+        <p class="detail-value">@Model.Location</p>
+    </div>
+
+    <div class="detail-section">
+        <p class="detail-label">Description</p>
+        <p class="detail-value">@Model.Description</p>
+    </div>
+
+    <div class="detail-section">
+        <p class="detail-label">Needed Blood Types</p>
+        <ul class="blood-types-list">
+            @foreach (var bloodType in Model.RequiredBloodTypes)
+            {
+                <li class="blood-type-badge">@bloodType</li>
+            }
+        </ul>
+    </div>
+
+    <p style="margin-top: 2rem;">
+        <a asp-controller="Campaign" asp-action="Register" asp-route-id="@Model.CampaignId" class="btn-primary">Register for Campaign</a>
+        <a asp-controller="Campaign" asp-action="Index" class="btn-secondary">Back to Campaigns</a>
+    </p>
+</div>
