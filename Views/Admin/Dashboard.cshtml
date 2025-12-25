@@ -1,0 +1,124 @@
+@using BloodConnect_Jordan.ViewModels;
+@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var campaigns = Model.Campaigns;
+    var donors = Model.Donors;
+    var registrations = Model.Registrations;
+}
+
+<h1 class="page-title">Admin Dashboard</h1>
+
+<div style="margin-bottom: 2rem;">
+    <a asp-controller="Admin" asp-action="CreateCampaign" class="btn-primary">Add New Campaign</a>
+</div>
+
+<h2 class="section-title">Active Campaigns</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Campaign Name</th>
+            <th>Location</th>
+            <th>Blood Types</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (campaigns != null && campaigns.Any())// if campain exist
+        {
+            foreach (var campaign in campaigns)
+            {
+                <tr>
+                    <td>@campaign.CampaignId</td>
+                    <td>@campaign.CampaignName</td>
+                    <td>@campaign.Location</td>
+                    <td>@string.Join(", ", campaign.RequiredBloodTypes)</td>
+                    <td>@campaign.Description</td>
+                    <td>
+                        <a asp-controller="Admin" asp-action="EditCampaign" asp-route-id="@campaign.CampaignId" class="btn-action btn-edit" style=" margin-bottom: 2px">Edit</a>
+                        <a asp-controller="Admin" asp-action="DeleteCampaign" asp-route-id="@campaign.CampaignId" class="btn-action btn-delete" style="margin-top: 2px">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" style="text-align: center;">No campaigns available</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2 class="section-title">Registered Donors</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Blood Type</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (donors != null && donors.Any())//if donors exist
+        {
+            foreach (var donor in donors)
+            {
+                <tr>
+                    <td>@donor.UserId</td>
+                    <td>@donor.Name</td>
+                    <td>@donor.Email</td>
+                    <td>@donor.BloodType</td>
+                    <td>@donor.Age</td>
+                    <td>@donor.City</td>
+                    <td>@donor.Phone</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" style="text-align: center;">No donors registered yet</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2 class="section-title">Campaign Registrations</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>Registration ID</th>
+            <th>Donor Name</th>
+            <th>Campaign Name</th>
+            <th>Registered At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (registrations != null && registrations.Any())// there is registrations
+        {
+            foreach (var reg in registrations)
+            {
+                <tr>
+                    <td>@reg.RegistrationId</td>
+                    <td>@reg.User?.Name</td>
+                    <td>@reg.Campaign?.CampaignName</td>
+                    <td>@reg.RegisteredAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" style="text-align: center;">No registrations yet</td>
+            </tr>
+        }
+    </tbody>
+</table>

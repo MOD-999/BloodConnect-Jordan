@@ -8,8 +8,8 @@ namespace BloodConnectJordan.Models
         public User? User { get; set; } //Foreign key navigation property
         public Campaign? Campaign { get; set; } //Foreign key navigation property
         public DateTime RegisteredAt { get; private set; }
-        public string? Notes { get; private set; } = null;
-        public VolunteerRegistration(int registrationId, int userId, int campaignId, string notes)
+
+        public VolunteerRegistration(int registrationId, int userId, int campaignId)
         {
             if (registrationId <= 0) throw new ArgumentOutOfRangeException(nameof(registrationId));
 
@@ -20,12 +20,7 @@ namespace BloodConnectJordan.Models
             RegistrationId = registrationId;
             UserId = userId;
             CampaignId = campaignId;
-            Notes = notes?.Trim();
             RegisteredAt = DateTime.UtcNow;
-        }
-        public void UpdateNotes(string newNotes)
-        {
-            Notes = string.IsNullOrWhiteSpace(newNotes) ? null : newNotes.Trim();
         }
     }
 }

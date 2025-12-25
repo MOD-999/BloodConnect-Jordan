@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="form-container">
+    <h1 class="form-title">Register - Join Blood Connect Jordan</h1>
+
+    <form>
+        <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <input type="text" class="form-input" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" class="form-input" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" class="form-input" id="password" name="password" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password</label>
+            <input type="password" class="form-input" id="confirmPassword" name="confirmPassword" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="age">Age</label>
+            <input type="number" class="form-input" id="age" name="age" min="18" max="65" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="bloodType">Blood Type</label>
+            <select class="form-select" id="bloodType" name="bloodType" required>
+                <option value="">Select Blood Type</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input type="tel" class="form-input" id="phone" name="phone" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="city">City</label>
+            <input type="text" class="form-input" id="city" name="city" required />
+        </div>
+
+        <button type="button" class="btn-submit">Register as Donor</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 1rem;">
+        Already have an account? <a href="@Url.Action("Login", "Account")" class="text-link">Login here</a>
+    </p>
+</div>

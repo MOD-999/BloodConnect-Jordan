@@ -12,8 +12,13 @@ namespace BloodConnectJordan.Models
         public string PasswordHash { get; private set; }
         public string Name { get; private set; }
         public string Role { get; private set; }
-        public DateTime CreatedAt { get; private set; }
-        public User(int userId, string email, string passwordHash, string name, string role)
+        public int Age { get; private set; }
+        public string BloodType { get; private set; }
+        public string Phone { get; private set; }
+        public string City { get; private set; }
+        
+        public User(int userId, string email, string passwordHash, string name, string role, 
+                    int age = 0, string bloodType = "", string phone = "", string city = "")
         {
             if (userId <= 0) throw new ArgumentOutOfRangeException(nameof(userId));
             ValidateEmail(email);
@@ -27,7 +32,10 @@ namespace BloodConnectJordan.Models
             Email = NormalizeEmail(email);
             Name = name.Trim();
             Role = role.Trim();
-            CreatedAt = DateTime.UtcNow;
+            Age = age;
+            BloodType = bloodType?.Trim() ?? "";
+            Phone = phone?.Trim() ?? "";
+            City = city?.Trim() ?? "";
         }
         public void UpdateEmail(string newEmail)
         {
@@ -51,6 +59,15 @@ namespace BloodConnectJordan.Models
             ValidateRole(newRole);
             Role = newRole.Trim();
         }
+        
+        public void UpdateDonorInfo(int age, string bloodType, string phone, string city)
+        {
+            Age = age;
+            BloodType = bloodType?.Trim() ?? "";
+            Phone = phone?.Trim() ?? "";
+            City = city?.Trim() ?? "";
+        }
+        
         private static void ValidateEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email) || !EmailRegex.IsMatch(email.Trim()))

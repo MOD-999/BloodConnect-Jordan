@@ -1,0 +1,88 @@
+@model IEnumerable<BloodConnectJordan.Models.Campaign>
+
+@{
+    ViewData["Title"] = "Blood Campaigns";
+    var allCampaigns = ViewBag.AllCampaigns as IEnumerable<BloodConnectJordan.Models.Campaign> ?? Model;
+    var searchName = ViewBag.SearchName as string ?? "";
+    var filterLocation = ViewBag.FilterLocation as string ?? "";
+    var filterBloodType = ViewBag.FilterBloodType as string ?? "";
+    
+    var filteredCampaigns = allCampaigns.AsQueryable();
+    
+    if (!string.IsNullOrWhiteSpace(searchName))//if the user wrote somthing in the search box
+    {
+        filteredCampaigns = filteredCampaigns.Where(c => c.CampaignName.Contains(searchName, StringComparison.OrdinalIgnoreCase));
+    }
+    
+    if (!string.IsNullOrWhiteSpace(filterLocation))//if the user select a location
+    {
+        filteredCampaigns = filteredCampaigns.Where(c => c.Location.Contains(filterLocation, StringComparison.OrdinalIgnoreCase));
+    }
+    
+    if (!string.IsNullOrWhiteSpace(filterBloodType))//if the user select a blood type
+    {
+        filteredCampaigns = filteredCampaigns.Where(c => c.RequiredBloodTypes.Contains(filterBloodType));
+    }
+    
+    var campaigns = filteredCampaigns.ToList();
+    var locations = allCampaigns.Select(c => c.Location).Distinct().OrderBy(l => l).ToList();
+    var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+}
+
+<h1 class="page-title">Active Blood Donation Campaigns</h1>
+
+<div class="filter-section">
+    <form method="get" asp-controller="Campaign" asp-action="Index" class="filter-form">
+        <div class="filter-group">
+            <label class="filter-label" for="searchName">Search by Name</label>
+            <input type="text" class="filter-input" id="searchName" name="searchName" value="@searchName" placeholder="Enter campaign name..." />
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label" for="filterLocation">Filter by Location</label>
+            <select class="filter-select" id="filterLocation" name="filterLocation">
+                <option value="">All Locations</option>
+                @foreach (var location in locations)
+                {
+                    <option value="@location" selected="@(location == filterLocation)">@location</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label" for="filterBloodType">Filter by Blood Type</label>
+            <select class="filter-select" id="filterBloodType" name="filterBloodType">
+                <option value="">All Blood Types</option>
+                @foreach (var bloodType in bloodTypes)
+                {
+                    <option value="@bloodType" selected="@(bloodType == filterBloodType)">@bloodType</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-buttons">
+            <button type="submit" class="btn-filter">Apply Filters</button>
+            <a asp-controller="Campaign" asp-action="Index" class="btn-clear">Clear Filters</a>
+        </div>
+    </form>
+</div>
+
+@if (campaigns != null && campaigns.Any())
+{
+    <div class="campaigns-grid">
+        @foreach (var campaign in campaigns)
+        {
+            <div class="campaign-card">
+                <h2 class="campaign-name">@campaign.CampaignName</h2>
+                <p class="campaign-info"><strong>Location:</strong> @campaign.Location</p>
+                <p class="campaign-info"><strong>Blood Types Needed:</strong> @string.Join(", ", campaign.RequiredBloodTypes)</p>
+                <p class="campaign-info"><strong>Description:</strong> @campaign.Description</p>
+                <a asp-controller="Campaign" asp-action="Details" asp-route-id="@campaign.CampaignId" class="btn-secondary">View Details</a>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p style="text-align: center; color: #666; margin-top: 2rem;">No campaigns match your search criteria.</p>
+}

@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Create Campaign";
+}
+
+<div class="form-container">
+    <h1 class="form-title">Add New Campaign</h1>
+
+    <form>
+        <div class="form-group">
+            <label class="form-label" for="campaignName">Campaign Name</label>
+            <input type="text" class="form-input" id="campaignName" name="campaignName" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-input" id="description" name="description" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="location">Location</label>
+            <input type="text" class="form-input" id="location" name="location" required />
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Required Blood Types (Select Multiple)</label>
+            <div class="blood-type-grid">
+                @{
+                    var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+                    foreach(var bt in bloodTypes)
+                    {
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="requiredBloodTypes" value="@bt" />
+                            <span>@bt</span>
+                        </label>
+                    }
+                }
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit">Create Campaign</button>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel" >Cancel</a>
+    </form>
+</div>
