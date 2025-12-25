@@ -1,0 +1,56 @@
+@model BloodConnectJordan.Models.Campaign
+
+@{
+    ViewData["Title"] = "Edit Campaign";
+}
+
+<div class="form-container">
+    <h1 class="form-title">Edit Campaign</h1>
+
+    @if (Model != null)
+    {
+        <form>
+            <input type="hidden" name="campaignId" value="@Model.CampaignId" />
+
+            <div class="form-group">
+                <label class="form-label" for="campaignName">Campaign Name</label>
+                <input type="text" class="form-input" id="campaignName" name="campaignName" value="@Model.CampaignName" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="description">Description</label>
+                <textarea class="form-input" id="description" name="description" rows="4" required>@Model.Description</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="location">Location</label>
+                <input type="text" class="form-input" id="location" name="location" value="@Model.Location" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Required Blood Types (Select Multiple)</label>
+                <div class="blood-type-grid">
+                    @{
+                        var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+                        foreach (var bt in bloodTypes)
+                        {
+                            var isChecked = Model.RequiredBloodTypes.Contains(bt);
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="requiredBloodTypes" value="@bt" checked="@isChecked" />
+                                <span>@bt</span>
+                            </label>
+                        }
+                    }
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit">Update Campaign</button>
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel">Cancel</a>
+        </form>
+    }
+    else
+    {
+        <p class="not-found-message">Campaign not found.</p>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">Back to Dashboard</a>
+    }
+</div>
