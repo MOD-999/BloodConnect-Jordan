@@ -25,7 +25,10 @@ namespace BloodConnect_Jordan.Migrations
             modelBuilder.Entity("BloodConnectJordan.Models.Campaign", b =>
                 {
                     b.Property<int>("CampaignId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CampaignId"));
 
                     b.Property<string>("CampaignName")
                         .IsRequired()
@@ -53,7 +56,10 @@ namespace BloodConnect_Jordan.Migrations
             modelBuilder.Entity("BloodConnectJordan.Models.User", b =>
                 {
                     b.Property<int>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
 
                     b.Property<int>("Age")
                         .HasColumnType("int");
@@ -103,7 +109,10 @@ namespace BloodConnect_Jordan.Migrations
             modelBuilder.Entity("BloodConnectJordan.Models.VolunteerRegistration", b =>
                 {
                     b.Property<int>("RegistrationId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RegistrationId"));
 
                     b.Property<int>("CampaignId")
                         .HasColumnType("int");

@@ -18,7 +18,6 @@ namespace BloodConnectJordan.Data
             modelBuilder.Entity<Campaign>(entity =>
             {
                 entity.HasKey(c => c.CampaignId);
-                entity.Property(c => c.CampaignId).ValueGeneratedNever();
                 entity.Property(c => c.CampaignName).IsRequired().HasMaxLength(200);
                 entity.Property(c => c.Description).IsRequired();
                 entity.Property(c => c.Location).IsRequired().HasMaxLength(200);
@@ -28,7 +27,6 @@ namespace BloodConnectJordan.Data
             modelBuilder.Entity<User>(entity =>
             {
                 entity.HasKey(u => u.UserId);
-                entity.Property(u => u.UserId).ValueGeneratedNever();
                 entity.Property(u => u.Email).IsRequired().HasMaxLength(200);
                 entity.Property(u => u.Name).IsRequired().HasMaxLength(200);
                 entity.Property(u => u.PasswordHash).IsRequired();
@@ -42,7 +40,6 @@ namespace BloodConnectJordan.Data
             modelBuilder.Entity<VolunteerRegistration>(entity =>
             {
                 entity.HasKey(vr => vr.RegistrationId);
-                entity.Property(vr => vr.RegistrationId).ValueGeneratedNever();
                 
                 entity.HasOne(vr => vr.User)
                     .WithMany()
