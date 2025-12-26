@@ -2,21 +2,19 @@ namespace BloodConnectJordan.Models
 {
     public sealed class Campaign
     {
-        public int CampaignId { get; private set; }
+        public int CampaignId { get; set; }
         public string CampaignName { get; private set; }
         public string Description { get; private set; }
         public string Location { get; private set; }
         public string[] RequiredBloodTypes { get; private set; }
 
-        public Campaign(int campaignId, string campaignName, string description, string location, string[] requiredBloodTypes)
+        public Campaign(string campaignName, string description, string location, string[] requiredBloodTypes)
         {
-            if (campaignId <= 0) throw new ArgumentOutOfRangeException(nameof(campaignId));
 
             CampaignName = ValidateString(campaignName, nameof(campaignName));
             Description = ValidateString(description, nameof(description));
             Location = ValidateString(location, nameof(location));
             RequiredBloodTypes = ValidateBloodTypes(requiredBloodTypes);
-            CampaignId = campaignId;
         }
 
         public void UpdateName(string newName) => CampaignName = ValidateString(newName, nameof(newName));

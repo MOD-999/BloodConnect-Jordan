@@ -7,7 +7,7 @@ namespace BloodConnectJordan.Models
         private static readonly Regex EmailRegex =
         new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled |
        RegexOptions.CultureInvariant);
-        public int UserId { get; private set; }
+        public int UserId { get; set; }
         public string Email { get; private set; }
         public string PasswordHash { get; private set; }
         public string Name { get; private set; }
@@ -17,10 +17,9 @@ namespace BloodConnectJordan.Models
         public string Phone { get; private set; }
         public string City { get; private set; }
         
-        public User(int userId, string email, string passwordHash, string name, string role, 
+        public User(string email, string passwordHash, string name, string role, 
                     int age = 0, string bloodType = "", string phone = "", string city = "")
         {
-            if (userId <= 0) throw new ArgumentOutOfRangeException(nameof(userId));
             ValidateEmail(email);
             ValidateName(name);
             ValidateRole(role);
@@ -28,7 +27,7 @@ namespace BloodConnectJordan.Models
             ? throw new ArgumentException("Password hash cannot be empty.",
            nameof(passwordHash))
             : passwordHash.Trim();
-            UserId = userId;
+  
             Email = NormalizeEmail(email);
             Name = name.Trim();
             Role = role.Trim();
