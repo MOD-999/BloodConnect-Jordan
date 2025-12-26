@@ -9,35 +9,149 @@ namespace BloodConnect_Jordan.Controllers
     public class AdminController : Controller
     {
         private readonly AppDbContext _context;
-        private readonly AdminDashboardViewModel _viewModel;
-        
 
         public AdminController(AppDbContext context)
         {
             _context = context;
-            _viewModel = new AdminDashboardViewModel(_context);
         }
 
         public IActionResult Dashboard()
         {
-            return View(_viewModel);
+            var viewModel = new AdminDashboardViewModel(_context);
+            return View(viewModel);
         }
 
+        // CREATE - GET
         public IActionResult CreateCampaign()
         {
             return View();
         }
 
+        // CREATE - POST
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CreateCampaign(string campaignName, string description, string location, string[] requiredBloodTypes)
+        {
+            if (string.IsNullOrWhiteSpace(campaignName) ||
+                string.IsNullOrWhiteSpace(description) ||
+                string.IsNullOrWhiteSpace(location))
+            {
+                ModelState.AddModelError(string.Empty, "All fields are required.");
+                return View();
+            }
+
+            if (requiredBloodTypes == null || requiredBloodTypes.Length == 0)
+            {
+                ModelState.AddModelError(nameof(requiredBloodTypes), "Please select at least one blood type.");
+                return View();
+            }
+
+            var bloodTypes = requiredBloodTypes
+                .Select(bt => bt.Trim().ToUpperInvariant())
+                .Where(bt => !string.IsNullOrWhiteSpace(bt))
+                .ToArray();
+
+            if (bloodTypes.Length == 0)
+            {
+                ModelState.AddModelError(nameof(requiredBloodTypes), "Provide at least one required blood type.");
+                return View();
+            }
+
+            try
+            {
+                var campaign = new Campaign(campaignName, description, location, bloodTypes);
+                _context.Campaigns.Add(campaign);
+                _context.SaveChanges();
+            }
+            catch (System.Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View();
+            }
+
+            return RedirectToAction(nameof(Dashboard));
+        }
+
+        // UPDATE - GET
         public IActionResult EditCampaign(int id)
         {
             var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == id);
+            if (campaign == null) return NotFound();
             return View(campaign);
         }
 
+        // UPDATE - POST
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditCampaign(int id, string campaignName, string description, string location, string[] requiredBloodTypes)
+        {
+            var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == id);
+            if (campaign == null) return NotFound();
+
+            if (string.IsNullOrWhiteSpace(campaignName) ||
+                string.IsNullOrWhiteSpace(description) ||
+                string.IsNullOrWhiteSpace(location))
+            {
+                ModelState.AddModelError(string.Empty, "All fields are required.");
+                return View(campaign);
+            }
+
+            if (requiredBloodTypes == null || requiredBloodTypes.Length == 0)
+            {
+                ModelState.AddModelError(nameof(requiredBloodTypes), "Please select at least one blood type.");
+                return View(campaign);
+            }
+
+            var bloodTypes = requiredBloodTypes
+                .Select(bt => bt.Trim().ToUpperInvariant())
+                .Where(bt => !string.IsNullOrWhiteSpace(bt))
+                .ToArray();
+
+            if (bloodTypes.Length == 0)
+            {
+                ModelState.AddModelError(nameof(requiredBloodTypes), "Provide at least one required blood type.");
+                return View(campaign);
+            }
+
+            try
+            {
+                campaign.UpdateName(campaignName);
+                campaign.UpdateDescription(description);
+                campaign.UpdateLocation(location);
+                campaign.UpdateRequiredBloodTypes(bloodTypes);
+
+                _context.Campaigns.Update(campaign);
+                _context.SaveChanges();
+            }
+            catch (System.Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(campaign);
+            }
+
+            return RedirectToAction(nameof(Dashboard));
+        }
+
+        // DELETE - GET (confirmation page)
         public IActionResult DeleteCampaign(int id)
         {
             var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == id);
+            if (campaign == null) return NotFound();
             return View(campaign);
+        }
+
+        // DELETE - POST
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteCampaignConfirmed(int id)
+        {
+            var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == id);
+            if (campaign == null) return NotFound();
+
+            _context.Campaigns.Remove(campaign);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Dashboard));
         }
     }
 }
