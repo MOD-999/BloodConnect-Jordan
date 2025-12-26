@@ -5,7 +5,19 @@
 <div class="form-container">
     <h1 class="form-title">Add New Campaign</h1>
 
-    <form>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="error-message">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-controller="Admin" asp-action="CreateCampaign" method="post">
         <div class="form-group">
             <label class="form-label" for="campaignName">Campaign Name</label>
             <input type="text" class="form-input" id="campaignName" name="campaignName" required />
@@ -37,7 +49,7 @@
             </div>
         </div>
 
-        <button type="button" class="btn-submit">Create Campaign</button>
-        <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel" >Cancel</a>
+        <button type="submit" class="btn-submit">Create Campaign</button>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel">Cancel</a>
     </form>
 </div>

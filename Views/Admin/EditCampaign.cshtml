@@ -7,11 +7,21 @@
 <div class="form-container">
     <h1 class="form-title">Edit Campaign</h1>
 
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="error-message">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
     @if (Model != null)
     {
-        <form>
-            <input type="hidden" name="campaignId" value="@Model.CampaignId" />
-
+        <form asp-controller="Admin" asp-action="EditCampaign" asp-route-id="@Model.CampaignId" method="post">
             <div class="form-group">
                 <label class="form-label" for="campaignName">Campaign Name</label>
                 <input type="text" class="form-input" id="campaignName" name="campaignName" value="@Model.CampaignName" required />
@@ -44,13 +54,13 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-submit">Update Campaign</button>
+            <button type="submit" class="btn-submit">Update Campaign</button>
             <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel">Cancel</a>
         </form>
     }
     else
     {
-        <p class="not-found-message">Campaign not found.</p>
+        <p class="error-message">Campaign not found.</p>
         <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">Back to Dashboard</a>
     }
 </div>

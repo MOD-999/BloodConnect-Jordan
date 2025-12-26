@@ -34,15 +34,14 @@
             <p class="detail-value">@string.Join(", ", Model.RequiredBloodTypes)</p>
         </div>
 
-        <form>
-            <input type="hidden" name="campaignId" value="@Model.CampaignId" />
-            <button type="button" class="btn-submit">Delete Campaign</button>
+        <form asp-controller="Admin" asp-action="DeleteCampaignConfirmed" asp-route-id="@Model.CampaignId" method="post">
+            <button type="submit" class="btn-submit">Delete Campaign</button>
             <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary btn-cancel">Cancel</a>
         </form>
     }
     else
     {
-        <p style="color: #c41e3a;">Campaign not found.</p>
+        <p class="error-message">Campaign not found.</p>
         <a asp-controller="Admin" asp-action="Dashboard" class="btn-secondary">Back to Dashboard</a>
     }
 </div>
