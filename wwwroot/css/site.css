@@ -158,10 +158,10 @@ footer a {
 .btn-primary {
     background-color: #c41e3a;
     color: #fff;
-    padding: 1rem 2rem;
+    padding: 0.75rem 1rem;
     border: none;
     border-radius: 4px;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
@@ -175,10 +175,10 @@ footer a {
 .btn-secondary {
     background-color: #666;
     color: #fff;
-    padding: 1rem 2rem;
+    padding: 0.75rem 1rem;
     border: none;
     border-radius: 4px;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
@@ -189,7 +189,9 @@ footer a {
     background-color: #555;
 }
 
-.btn-action {
+.btn-details {
+    background-color: #c41e3a;
+    color: #fff;
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 4px;
@@ -197,8 +199,26 @@ footer a {
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
-    margin-right: 0.5rem;
+    transition: background-color 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-details:hover {
+    background-color: #a01829;
+}
+
+.btn-action {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    margin: 0.2rem 0;
     color: #fff;
+    text-align: center;
+    width: 100%;
 }
 
 .btn-edit {
@@ -540,8 +560,8 @@ textarea.form-input {
 
 .btn-group .btn-primary,
 .btn-group .btn-secondary {
-    flex: 1;
-    min-width: 200px;
+    flex: 0 0 auto;
+    min-width: auto;
     text-align: center;
 }
 
@@ -642,11 +662,6 @@ textarea.form-input {
     .btn-action {
         font-size: 0.7rem;
         padding: 0.35rem 0.5rem;
-        margin: 0.2rem 0;
-        display: block;
-        width: 100%;
-        text-align: center;
-        margin-right: 0;
         white-space: nowrap;
     }
 
