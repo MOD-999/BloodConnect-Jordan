@@ -21,7 +21,8 @@
             <tr>
                 @* <th>ID</th> *@
                 <th>Campaign Name</th>
-                <th>Location</th>
+                <th>City</th>
+                <th>Center Name</th>
                 <th>Blood Types</th>
                 <th>Description</th>
                 <th>Actions</th>
@@ -35,7 +36,8 @@
                     <tr>
                         @* <td>@campaign.CampaignId</td> *@
                         <td>@campaign.CampaignName</td>
-                        <td>@campaign.Location</td>
+                        <td>@campaign.City</td>
+                        <td>@campaign.CenterName</td>
                         <td>@string.Join(", ", campaign.RequiredBloodTypes)</td>
                         <td>@campaign.Description</td>
                         <td class="actions-cell">
@@ -48,7 +50,7 @@
             else
             {
                 <tr>
-                    <td colspan="6" style="text-align: center;">No campaigns available</td>
+                    <td colspan="7" style="text-align: center;">No campaigns available</td>
                 </tr>
             }
         </tbody>
