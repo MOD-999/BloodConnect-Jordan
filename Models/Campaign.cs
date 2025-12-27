@@ -5,15 +5,17 @@ namespace BloodConnectJordan.Models
         public int CampaignId { get; set; }
         public string CampaignName { get; private set; }
         public string Description { get; private set; }
-        public string Location { get; private set; }
+        public string City { get; private set; }
+        public string CenterName { get; private set; }
         public string[] RequiredBloodTypes { get; private set; }
 
-        public Campaign(string campaignName, string description, string location, string[] requiredBloodTypes)
+        public Campaign(string campaignName, string description, string city, string centerName, string[] requiredBloodTypes)
         {
 
             CampaignName = ValidateString(campaignName, nameof(campaignName));
             Description = ValidateString(description, nameof(description));
-            Location = ValidateString(location, nameof(location));
+            City = ValidateString(city, nameof(city));
+            CenterName = ValidateString(centerName, nameof(centerName));
             RequiredBloodTypes = ValidateBloodTypes(requiredBloodTypes);
         }
 
@@ -21,7 +23,9 @@ namespace BloodConnectJordan.Models
 
         public void UpdateDescription(string newDescription) => Description = ValidateString(newDescription, nameof(newDescription));
 
-        public void UpdateLocation(string newLocation) => Location = ValidateString(newLocation, nameof(newLocation));
+        public void UpdateCity(string newCity) => City = ValidateString(newCity, nameof(newCity));
+
+        public void UpdateCenterName(string newCenterName) => CenterName = ValidateString(newCenterName, nameof(newCenterName));
 
         public void UpdateRequiredBloodTypes(string[] newBloodTypes) => RequiredBloodTypes = ValidateBloodTypes(newBloodTypes);
 
