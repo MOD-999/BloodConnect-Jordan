@@ -15,13 +15,13 @@ namespace BloodConnect_Jordan.Controllers
         }
 
         // READ - list
-        public IActionResult Index(string searchName, string filterLocation, string filterBloodType)
+        public IActionResult Index(string searchName, string filterCity, string filterBloodType)
         {
             var campaigns = _context.Campaigns.ToList();
 
             ViewBag.AllCampaigns = campaigns;
             ViewBag.SearchName = searchName;
-            ViewBag.FilterLocation = filterLocation;
+            ViewBag.FilterCity = filterCity;
             ViewBag.FilterBloodType = filterBloodType;
 
             return View(campaigns);
