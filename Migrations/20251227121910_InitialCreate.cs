@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BloodConnect_Jordan.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigrationWithAutoIds : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,7 +19,8 @@ namespace BloodConnect_Jordan.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CampaignName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Location = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    City = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    CenterName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     RequiredBloodTypes = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
