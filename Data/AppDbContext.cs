@@ -19,6 +19,7 @@ namespace BloodConnectJordan.Data
             {
                 entity.HasKey(c => c.CampaignId);
                 entity.Property(c => c.CampaignName).IsRequired().HasMaxLength(200);
+                entity.Property(c => c.CampaignDate).IsRequired();
                 entity.Property(c => c.Description).IsRequired();
                 entity.Property(c => c.City).IsRequired().HasMaxLength(200);
                 entity.Property(c => c.CenterName).IsRequired().HasMaxLength(200);

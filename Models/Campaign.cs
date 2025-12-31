@@ -4,16 +4,17 @@ namespace BloodConnectJordan.Models
     {
         public int CampaignId { get; set; }
         public string CampaignName { get; private set; }
+        public DateTime CampaignDate { get; private set; }
         public string Description { get; private set; }
         public string City { get; private set; }
         public string CenterName { get; private set; }
         public string[] RequiredBloodTypes { get; private set; }
 
-        public Campaign(string campaignName, string description, string city, string centerName, string[] requiredBloodTypes)
+        public Campaign(string campaignName, string description, DateTime campaignDate, string city, string centerName, string[] requiredBloodTypes)
         {
-
             CampaignName = ValidateString(campaignName, nameof(campaignName));
             Description = ValidateString(description, nameof(description));
+            CampaignDate = ValidateDate(campaignDate);
             City = ValidateString(city, nameof(city));
             CenterName = ValidateString(centerName, nameof(centerName));
             RequiredBloodTypes = ValidateBloodTypes(requiredBloodTypes);
@@ -22,6 +23,8 @@ namespace BloodConnectJordan.Models
         public void UpdateName(string newName) => CampaignName = ValidateString(newName, nameof(newName));
 
         public void UpdateDescription(string newDescription) => Description = ValidateString(newDescription, nameof(newDescription));
+
+        public void UpdateDate(DateTime newDate) => CampaignDate = ValidateDate(newDate);
 
         public void UpdateCity(string newCity) => City = ValidateString(newCity, nameof(newCity));
 
@@ -35,6 +38,14 @@ namespace BloodConnectJordan.Models
                 throw new ArgumentException($"{paramName} cannot be empty.", paramName);
 
             return value.Trim();
+        }
+
+        private static DateTime ValidateDate(DateTime date)
+        {
+            if (date == default(DateTime) || date == DateTime.MinValue)
+                throw new ArgumentException("Campaign date is required and must be a valid date.");
+
+            return date;
         }
 
         private static string[] ValidateBloodTypes(string[] bloodTypes)

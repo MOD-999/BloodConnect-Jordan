@@ -30,7 +30,7 @@ namespace BloodConnect_Jordan.Controllers
         // CREATE - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult CreateCampaign(string campaignName, string description, string city, string centerName, string[] requiredBloodTypes)
+        public IActionResult CreateCampaign(string campaignName, string description, DateTime? campaignDate, string city, string centerName, string[] requiredBloodTypes)
         {
             if (string.IsNullOrWhiteSpace(campaignName) ||
                 string.IsNullOrWhiteSpace(description) ||
@@ -38,6 +38,12 @@ namespace BloodConnect_Jordan.Controllers
                 string.IsNullOrWhiteSpace(centerName))
             {
                 ModelState.AddModelError(string.Empty, "All fields are required.");
+                return View();
+            }
+
+            if (!campaignDate.HasValue || campaignDate.Value == default(DateTime))
+            {
+                ModelState.AddModelError(nameof(campaignDate), "Campaign date is required.");
                 return View();
             }
 
@@ -60,7 +66,7 @@ namespace BloodConnect_Jordan.Controllers
 
             try
             {
-                var campaign = new Campaign(campaignName, description, city, centerName, bloodTypes);
+                var campaign = new Campaign(campaignName, description, campaignDate.Value, city, centerName, bloodTypes);
                 _context.Campaigns.Add(campaign);
                 _context.SaveChanges();
             }
@@ -84,7 +90,7 @@ namespace BloodConnect_Jordan.Controllers
         // UPDATE - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult EditCampaign(int id, string campaignName, string description, string city, string centerName, string[] requiredBloodTypes)
+        public IActionResult EditCampaign(int id, string campaignName, string description, DateTime? campaignDate, string city, string centerName, string[] requiredBloodTypes)
         {
             var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == id);
             if (campaign == null) return NotFound();
@@ -95,6 +101,12 @@ namespace BloodConnect_Jordan.Controllers
                 string.IsNullOrWhiteSpace(centerName))
             {
                 ModelState.AddModelError(string.Empty, "All fields are required.");
+                return View(campaign);
+            }
+
+            if (!campaignDate.HasValue || campaignDate.Value == default(DateTime))
+            {
+                ModelState.AddModelError(nameof(campaignDate), "Campaign date is required.");
                 return View(campaign);
             }
 
@@ -119,6 +131,7 @@ namespace BloodConnect_Jordan.Controllers
             {
                 campaign.UpdateName(campaignName);
                 campaign.UpdateDescription(description);
+                campaign.UpdateDate(campaignDate.Value);
                 campaign.UpdateCity(city);
                 campaign.UpdateCenterName(centerName);
                 campaign.UpdateRequiredBloodTypes(bloodTypes);
