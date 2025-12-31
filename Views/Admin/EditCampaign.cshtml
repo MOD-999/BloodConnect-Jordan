@@ -33,6 +33,11 @@
             </div>
 
             <div class="form-group">
+                <label class="form-label" for="campaignDate">Campaign Date</label>
+                <input type="date" class="form-input" id="campaignDate" name="campaignDate" value="@Model.CampaignDate.ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <div class="form-group">
                 <label class="form-label" for="city">City</label>
                 <input type="text" class="form-input" id="city" name="city" value="@Model.City" required />
             </div>

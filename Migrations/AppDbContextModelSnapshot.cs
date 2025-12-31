@@ -30,6 +30,9 @@ namespace BloodConnect_Jordan.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CampaignId"));
 
+                    b.Property<DateTime>("CampaignDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("CampaignName")
                         .IsRequired()
                         .HasMaxLength(200)
