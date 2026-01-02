@@ -1,3 +1,4 @@
+@model BloodConnect_Jordan.ViewModels.LoginViewModel
 @{
     ViewData["Title"] = "Login";
 }
@@ -5,21 +6,41 @@
 <div class="form-container">
     <h1 class="form-title">Login</h1>
 
-    <form>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="success-message">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <form asp-action="Login" asp-controller="Account" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
         <div class="form-group">
-            <label class="form-label" for="email">Email Address</label>
-            <input type="email" class="form-input" id="email" name="email" required />
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-input" />
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="password">Password</label>
-            <input type="password" class="form-input" id="password" name="password" required />
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-input" />
+            <span asp-validation-for="Password" class="text-danger"></span>
         </div>
 
-        <button type="button" class="btn-submit">Login</button>
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+            <input asp-for="RememberMe" type="checkbox" id="rememberMe" style="width: auto; margin: 0;" />
+            <label asp-for="RememberMe" for="rememberMe" style="margin: 0; font-weight: normal; cursor: pointer;"></label>
+        </div>
+
+        <button type="submit" class="btn-submit">Login</button>
     </form>
 
     <p style="text-align: center; margin-top: 1rem;">
         Don't have an account? <a href="@Url.Action("Register", "Account")" style="color: #c41e3a;">Register here</a>
     </p>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
