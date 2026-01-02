@@ -53,9 +53,9 @@ header {
     margin: 0 auto;
     padding: 0 1rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     position: relative;
+    gap: 2rem;
 }
 
 .site-name {
@@ -64,6 +64,25 @@ header {
     color: #c41e3a;
     text-decoration: none;
     z-index: 1001;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin-left:auto;
+}
+
+.user-welcome {
+    display: flex;
+    align-items: center;
+}
+
+.user-greeting {
+    color: #c41e3a;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
 }
 
 .hamburger {
@@ -551,6 +570,13 @@ textarea.form-input {
     text-decoration: underline;
 }
 
+.text-danger {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
 .btn-group {
     display: flex;
     gap: 1rem;
@@ -565,14 +591,56 @@ textarea.form-input {
     text-align: center;
 }
 
-@media (max-width: 768px) {
+.profile-section {
+    margin: 2rem 0;
+}
+
+.profile-info-group {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.profile-info-group:last-child {
+    border-bottom: none;
+}
+
+.profile-label {
+    font-weight: 600;
+    color: #c41e3a;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.profile-value {
+    color: #333;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+@media (max-width: 948px) {
     .site-nav {
         flex-direction: row;
+        justify-content: space-between;
         gap: 0;
+    }
+
+    .nav-links {
+        margin-left: 0;
+    }
+
+    .user-welcome {
+        display: none;
     }
 
     .hamburger {
         display: flex;
+        order: 2;
+    }
+
+    .site-name {
+        order: 1;
     }
 
     .nav-links {

@@ -1,3 +1,5 @@
+@using BloodConnect_Jordan.ViewModels
+@model RegisterViewModel
 @{
     ViewData["Title"] = "Register";
 }
@@ -5,35 +7,42 @@
 <div class="form-container">
     <h1 class="form-title">Register - Join Blood Connect Jordan</h1>
 
-    <form>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
         <div class="form-group">
-            <label class="form-label" for="name">Full Name</label>
-            <input type="text" class="form-input" id="name" name="name" required />
+            <label class="form-label" asp-for="Name">Full Name</label>
+            <input type="text" class="form-input" asp-for="Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="email">Email Address</label>
-            <input type="email" class="form-input" id="email" name="email" required />
+            <label class="form-label" asp-for="Email">Email Address</label>
+            <input type="email" class="form-input" asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="password">Password</label>
-            <input type="password" class="form-input" id="password" name="password" required />
+            <label class="form-label" asp-for="Password">Password</label>
+            <input type="password" class="form-input" asp-for="Password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="confirmPassword">Confirm Password</label>
-            <input type="password" class="form-input" id="confirmPassword" name="confirmPassword" required />
+            <label class="form-label" asp-for="ConfirmPassword">Confirm Password</label>
+            <input type="password" class="form-input" asp-for="ConfirmPassword" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="age">Age</label>
-            <input type="number" class="form-input" id="age" name="age" min="18" max="65" required />
+            <label class="form-label" asp-for="Age">Age</label>
+            <input type="number" class="form-input" asp-for="Age" min="18"/>
+            <span asp-validation-for="Age" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="bloodType">Blood Type</label>
-            <select class="form-select" id="bloodType" name="bloodType" required>
+            <label class="form-label" asp-for="BloodType">Blood Type</label>
+            <select class="form-select" asp-for="BloodType">
                 <option value="">Select Blood Type</option>
                 <option value="A+">A+</option>
                 <option value="A-">A-</option>
@@ -44,22 +53,29 @@
                 <option value="O+">O+</option>
                 <option value="O-">O-</option>
             </select>
+            <span asp-validation-for="BloodType" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="phone">Phone Number</label>
-            <input type="tel" class="form-input" id="phone" name="phone" required />
+            <label class="form-label" asp-for="Phone">Phone Number</label>
+            <input type="tel" class="form-input" asp-for="Phone" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="city">City</label>
-            <input type="text" class="form-input" id="city" name="city" required />
+            <label class="form-label" asp-for="City">City</label>
+            <input type="text" class="form-input" asp-for="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
         </div>
 
-        <button type="button" class="btn-submit">Register as Donor</button>
+        <button type="submit" class="btn-submit">Register as Donor</button>
     </form>
 
     <p style="text-align: center; margin-top: 1rem;">
         Already have an account? <a href="@Url.Action("Login", "Account")" class="text-link">Login here</a>
     </p>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

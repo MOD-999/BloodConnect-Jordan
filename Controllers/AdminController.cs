@@ -3,9 +3,11 @@ using BloodConnectJordan.Data;
 using BloodConnectJordan.Models;
 using Microsoft.EntityFrameworkCore;
 using BloodConnect_Jordan.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BloodConnect_Jordan.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly AppDbContext _context;
