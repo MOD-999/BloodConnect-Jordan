@@ -1,0 +1,45 @@
+@model BloodConnect_Jordan.ViewModels.UserProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="form-container">
+    <h1 class="form-title">My Profile</h1>
+
+    <div class="profile-section">
+        <div class="profile-info-group">
+            <label class="profile-label">Name:</label>
+            <p class="profile-value">@Model.Name</p>
+        </div>
+
+        <div class="profile-info-group">
+            <label class="profile-label">Email:</label>
+            <p class="profile-value">@Model.Email</p>
+        </div>
+
+        <div class="profile-info-group">
+            <label class="profile-label">Blood Type:</label>
+            <p class="profile-value">@Model.BloodType</p>
+        </div>
+
+        <div class="profile-info-group">
+            <label class="profile-label">Age:</label>
+            <p class="profile-value">@Model.Age years</p>
+        </div>
+
+        <div class="profile-info-group">
+            <label class="profile-label">Phone:</label>
+            <p class="profile-value">@Model.Phone</p>
+        </div>
+
+        <div class="profile-info-group">
+            <label class="profile-label">City:</label>
+            <p class="profile-value">@Model.City</p>
+        </div>
+    </div>
+
+    <div class="btn-group" style="margin-top: 2rem;">
+        <a asp-controller="Campaign" asp-action="Index" class="btn-primary">View Campaigns</a>
+        <a asp-controller="Account" asp-action="Logout" class="btn-secondary">Logout</a>
+    </div>
+</div>
