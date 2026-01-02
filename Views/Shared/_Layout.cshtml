@@ -21,10 +21,11 @@
                 
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    @if (User.IsInRole("Admin"))
+                    if (User.IsInRole("Admin"))
                     {
                         <li><a asp-controller="Admin" asp-action="Dashboard">Admin</a></li>
                     }
+                    <li><a asp-controller="Campaign" asp-action="MyRegistrations">My Registrations</a></li>
                     <li><a asp-controller="Account" asp-action="Profile">Profile</a></li>
                     <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
                 }
