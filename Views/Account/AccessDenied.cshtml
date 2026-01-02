@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="form-container">
+    <h1 class="form-title">Access Denied</h1>
+    
+    <div class="warning-message">
+        <p style="text-align: center; margin: 0;">
+            <strong>You do not have permission to access this page.</strong>
+        </p>
+        <p style="text-align: center; margin-top: 1rem;">
+            This area is restricted to administrators only.
+        </p>
+    </div>
+
+    <div class="btn-group" style="justify-content: center;">
+        <a asp-controller="Home" asp-action="Index" class="btn-primary">Go to Home</a>
+        <a asp-controller="Campaign" asp-action="Index" class="btn-secondary">View Campaigns</a>
+    </div>
+</div>
