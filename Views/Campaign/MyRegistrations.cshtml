@@ -1,0 +1,56 @@
+@model List<BloodConnectJordan.Models.VolunteerRegistration>
+@{
+    ViewData["Title"] = "My Registrations";
+}
+
+<h1 class="page-title">My Campaign Registrations</h1>
+
+@if (Model.Any())
+{
+    <div class="campaigns-grid">
+        @foreach (var registration in Model)
+        {
+            <div class="campaign-card">
+                <h2 class="campaign-name">@registration.Campaign?.CampaignName</h2>
+                
+                <p class="campaign-info">
+                    <strong>Date:</strong> @registration.Campaign?.CampaignDate.ToString("MMM dd, yyyy")
+                </p>
+                
+                <p class="campaign-info">
+                    <strong>Location:</strong> @registration.Campaign?.CenterName, @registration.Campaign?.City
+                </p>
+                
+                <p class="campaign-info">
+                    <strong>Registered On:</strong> @registration.RegisteredAt.ToString("MMM dd, yyyy HH:mm")
+                </p>
+                
+                <p class="campaign-info">
+                    <strong>Required Blood Types:</strong> @string.Join(", ", registration.Campaign?.RequiredBloodTypes ?? Array.Empty<string>())
+                </p>
+
+                <div style="margin-top: 1rem;">
+                    @if (registration.Campaign?.CampaignDate > DateTime.Now)
+                    {
+                        <span style="color: #2a7c2a; font-weight: 600;">? Upcoming</span>
+                    }
+                    else
+                    {
+                        <span style="color: #666; font-weight: 600;">Completed</span>
+                    }
+                </div>
+
+                <a asp-action="Details" asp-route-id="@registration.Campaign?.CampaignId" class="btn-details">View Details</a>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="form-container" style="text-align: center;">
+        <p style="color: #666; font-size: 1.1rem; margin: 2rem 0;">
+            You haven't registered for any campaigns yet.
+        </p>
+        <a asp-action="Index" class="btn-primary">Browse Campaigns</a>
+    </div>
+}

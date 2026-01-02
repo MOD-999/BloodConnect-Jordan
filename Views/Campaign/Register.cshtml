@@ -1,0 +1,67 @@
+@model BloodConnectJordan.Models.Campaign
+@{
+    ViewData["Title"] = "Register for Campaign";
+}
+
+<div class="campaign-details">
+    <h1 class="detail-title">Register for Campaign</h1>
+
+    <div class="detail-section">
+        <p style="text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 2rem;">
+            You are about to register as a volunteer for this blood donation campaign.
+        </p>
+    </div>
+
+    <div style="background-color: #f9f9f9; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: #c41e3a; margin-bottom: 1.5rem;">Campaign Details</h2>
+        
+        <div class="detail-section">
+            <strong class="detail-label">Campaign Name:</strong>
+            <p class="detail-value">@Model.CampaignName</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Description:</strong>
+            <p class="detail-value">@Model.Description</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Date:</strong>
+            <p class="detail-value">@Model.CampaignDate.ToString("dddd, MMMM dd, yyyy")</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Location:</strong>
+            <p class="detail-value">@Model.CenterName, @Model.City</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Required Blood Types:</strong>
+            <ul class="blood-types-list">
+                @foreach (var bloodType in Model.RequiredBloodTypes)
+                {
+                    <li class="blood-type-badge">@bloodType</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-message">
+        <p style="margin: 0;"><strong>Important:</strong></p>
+        <ul style="margin: 0.5rem 0 0 1.5rem;">
+            <li>Please ensure you are eligible to donate blood</li>
+            <li>You must be between 18-65 years old</li>
+            <li>You should be in good health</li>
+            <li>Bring a valid ID on the day of donation</li>
+        </ul>
+    </div>
+
+    <form asp-action="RegisterConfirmed" asp-controller="Campaign" method="post">
+        <input type="hidden" name="campaignId" value="@Model.CampaignId" />
+        
+        <div class="btn-group" style="justify-content: center; margin-top: 2rem;">
+            <button type="submit" class="btn-primary">Confirm Registration</button>
+            <a asp-action="Details" asp-route-id="@Model.CampaignId" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
