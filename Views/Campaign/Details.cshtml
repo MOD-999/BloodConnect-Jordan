@@ -7,6 +7,20 @@
 <div class="campaign-details">
     <h1 class="detail-title">@Model.CampaignName</h1>
 
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="success-message">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="error-message">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
     <div class="detail-section">
         <p class="detail-label">City</p>
         <p class="detail-value">@Model.City</p>
@@ -38,7 +52,26 @@
     </div>
 
     <div class="btn-group">
-        <a asp-controller="Campaign" asp-action="Register" asp-route-id="@Model.CampaignId" class="btn-primary">Register for Campaign</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @if (ViewBag.IsRegistered)
+            {
+                <button class="btn-secondary" disabled>Already Registered</button>
+                <a asp-controller="Campaign" asp-action="MyRegistrations" class="btn-primary">View My Registrations</a>
+            }
+            else if (Model.CampaignDate < DateTime.Now)
+            {
+                <button class="btn-secondary" disabled>Campaign Ended</button>
+            }
+            else
+            {
+                <a asp-controller="Campaign" asp-action="Register" asp-route-id="@Model.CampaignId" class="btn-primary">Register for Campaign</a>
+            }
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn-primary">Login to Register</a>
+        }
         <a asp-controller="Campaign" asp-action="Index" class="btn-secondary">Back to Campaigns</a>
     </div>
 </div>
