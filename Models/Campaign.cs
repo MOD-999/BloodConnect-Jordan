@@ -4,11 +4,11 @@ namespace BloodConnectJordan.Models
     {
         public int CampaignId { get; set; }
         public string CampaignName { get; private set; }
-        public DateTime CampaignDate { get; private set; }
+        public DateTime CampaignDate { get; private set; }//0001-01-01 00:00:00.0000000
         public string Description { get; private set; }
         public string City { get; private set; }
         public string CenterName { get; private set; }
-        public string[] RequiredBloodTypes { get; private set; }
+        public string[] RequiredBloodTypes { get; private set; }//["A+","B+"]
 
         public Campaign(string campaignName, string description, DateTime campaignDate, string city, string centerName, string[] requiredBloodTypes)
         {
@@ -41,7 +41,7 @@ namespace BloodConnectJordan.Models
         }
 
         private static DateTime ValidateDate(DateTime date)
-        {
+        {//0001-01-01 00:00:00.0000000
             if (date == default(DateTime) || date == DateTime.MinValue)
                 throw new ArgumentException("Campaign date is required and must be a valid date.");
 
