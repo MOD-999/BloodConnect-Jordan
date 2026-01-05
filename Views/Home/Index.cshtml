@@ -8,5 +8,12 @@
         Join Blood Connect Jordan and make a difference. Every donation counts. 
         Register today and help patients in need across Jordan.
     </p>
-    <a asp-controller="Account" asp-action="Register" class="btn-primary">Become a Donor</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Campaign" asp-action="Index" class="btn-primary">View Campaigns</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn-primary">Become a Donor</a>
+    }
 </section>
