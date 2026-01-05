@@ -5,16 +5,19 @@ using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
+using BloodConnect_Jordan.Services;
 
 namespace BloodConnect_Jordan.Controllers
 {
     public class CampaignController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public CampaignController(AppDbContext context)
+        public CampaignController(AppDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         // READ - list
@@ -81,7 +84,7 @@ namespace BloodConnect_Jordan.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult RegisterConfirmed(int campaignId)
+        public async Task<IActionResult> RegisterConfirmed(int campaignId)
         {
             var campaign = _context.Campaigns.FirstOrDefault(c => c.CampaignId == campaignId);
             if (campaign == null) return NotFound();
@@ -104,7 +107,29 @@ namespace BloodConnect_Jordan.Controllers
                 _context.VolunteerRegistrations.Add(registration);
                 _context.SaveChanges();
 
-                TempData["SuccessMessage"] = "Successfully registered for the campaign!";
+                // Get user details for email
+                var user = _context.Users.FirstOrDefault(u => u.UserId == userId);
+                if (user != null)
+                {
+                    try
+                    {
+                        // Send confirmation email
+                        await _emailService.SendCampaignRegistrationEmailAsync(
+                            user.Email,
+                            user.Name,
+                            campaign.CampaignName,
+                            campaign.CampaignDate,
+                            $"{campaign.CenterName}, {campaign.City}"
+                        );
+                    }
+                    catch (Exception emailEx)
+                    {
+                        // Log email error but don't fail the registration
+                        Console.WriteLine($"Failed to send email: {emailEx.Message}");
+                    }
+                }
+
+                TempData["SuccessMessage"] = "Successfully registered for the campaign! A confirmation email has been sent.";
             }
             catch (System.Exception ex)
             {

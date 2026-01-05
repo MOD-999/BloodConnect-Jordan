@@ -1,5 +1,6 @@
 using BloodConnectJordan.Data;
 using BloodConnectJordan.Security;
+using BloodConnect_Jordan.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
@@ -18,6 +19,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(
     }));
 
 builder.Services.AddScoped<PasswordHasher>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Add authentication services
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

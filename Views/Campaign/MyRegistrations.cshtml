@@ -14,7 +14,7 @@
                 <h2 class="campaign-name">@registration.Campaign?.CampaignName</h2>
                 
                 <p class="campaign-info">
-                    <strong>Date:</strong> @registration.Campaign?.CampaignDate.ToString("MMM dd, yyyy")
+                    <strong>Date:</strong> @registration.Campaign?.CampaignDate
                 </p>
                 
                 <p class="campaign-info">
@@ -22,7 +22,7 @@
                 </p>
                 
                 <p class="campaign-info">
-                    <strong>Registered On:</strong> @registration.RegisteredAt.ToString("MMM dd, yyyy HH:mm")
+                    <strong>Registered On:</strong> @registration.RegisteredAt
                 </p>
                 
                 <p class="campaign-info">
@@ -30,6 +30,7 @@
                 </p>
 
                 <div style="margin-top: 1rem;">
+
                     @if (registration.Campaign?.CampaignDate > DateTime.Now)
                     {
                         <span style="color: #2a7c2a; font-weight: 600;">? Upcoming</span>
