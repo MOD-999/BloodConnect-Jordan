@@ -49,6 +49,13 @@ namespace BloodConnect_Jordan.Controllers
                 return View();
             }
 
+            // Check if campaign date is in the past
+            if (campaignDate.Value < DateTime.Now)
+            {
+                ModelState.AddModelError(nameof(campaignDate), "Campaign date cannot be in the past.");
+                return View();
+            }
+
             if (requiredBloodTypes == null || requiredBloodTypes.Length == 0)
             {
                 ModelState.AddModelError(nameof(requiredBloodTypes), "Please select at least one blood type.");
@@ -109,6 +116,13 @@ namespace BloodConnect_Jordan.Controllers
             if (!campaignDate.HasValue || campaignDate.Value == default(DateTime))
             {
                 ModelState.AddModelError(nameof(campaignDate), "Campaign date is required.");
+                return View(campaign);
+            }
+
+            // Check if campaign date is in the past
+            if (campaignDate.Value < DateTime.Now)
+            {
+                ModelState.AddModelError(nameof(campaignDate), "Campaign date cannot be in the past.");
                 return View(campaign);
             }
 
