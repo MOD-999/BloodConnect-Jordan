@@ -1,19 +1,176 @@
-﻿@{
+﻿@model BloodConnect_Jordan.ViewModels.HomeStatsViewModel
+@{
     ViewData["Title"] = "Home";
 }
 
 <section class="hero-section">
-    <h1 class="hero-title">Save Lives Through Blood Donation</h1>
-    <p class="hero-description">
-        Join Blood Connect Jordan and make a difference. Every donation counts. 
-        Register today and help patients in need across Jordan.
-    </p>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <a asp-controller="Campaign" asp-action="Index" class="btn-primary">View Campaigns</a>
-    }
-    else
-    {
-        <a asp-controller="Account" asp-action="Register" class="btn-primary">Become a Donor</a>
-    }
+    <div class="hero-content">
+        <h1 class="hero-title">Save Lives Through Blood Donation</h1>
+        <p class="hero-description">
+            Join Blood Connect Jordan and make a difference. Every donation counts. 
+            Register today and help patients in need across Jordan.
+        </p>
+        <div class="hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Campaign" asp-action="Index" class="btn-primary btn-large">View Campaigns</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn-primary btn-large">Become a Donor</a>
+            }
+            <a asp-controller="Campaign" asp-action="Index" class="btn-secondary btn-large">Browse Campaigns</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="~/images/blood-donation-hero.jpg" alt="Blood Donation" />
+    </div>
 </section>
+
+<section class="emergency-hotline">
+    <div class="hotline-icon">
+        <span class="icon-phone"></span>
+    </div>
+    <div class="hotline-content">
+        <h2 class="hotline-title">Emergency Blood Request Hotline</h2>
+        <p class="hotline-subtitle">Need blood urgently? Call us 24/7</p>
+        <a href="tel:+962-6-000-0000" class="hotline-number">+962 7 7068 8129</a>
+        <p class="hotline-description">Our dedicated team is available round the clock to assist patients and hospitals with urgent blood requests.</p>
+    </div>
+</section>
+
+<section class="info-cards">
+    <div class="info-card">
+        <div class="info-card-image">
+            <img src="~/images/donate-blood.jpg" alt="Donate Blood" />
+        </div>
+        <div class="info-card-content">
+            <h3 class="info-card-title">Be a Hero, Donate Blood</h3>
+            <p class="info-card-text">One donation can save up to three lives. Your contribution makes a real difference in someone's life.</p>
+            @if (User.Identity?.IsAuthenticated == false)
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn-primary">Register Now</a>
+            }
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-image">
+            <img src="~/images/blood-types.jpg" alt="Blood Types" />
+        </div>
+        <div class="info-card-content">
+            <h3 class="info-card-title">All Blood Types Welcome</h3>
+            <p class="info-card-text">Every blood type is valuable. Join our campaigns and find the perfect match for your donation.</p>
+            <a asp-controller="Campaign" asp-action="Index" class="btn-primary">View Campaigns</a>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-card-image">
+            <img src="~/images/community.jpg" alt="Community" />
+        </div>
+        <div class="info-card-content">
+            <h3 class="info-card-title">Join Our Community</h3>
+            <p class="info-card-text">Become part of a life-saving community. Connect with fellow donors and make a lasting impact.</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Campaign" asp-action="MyRegistrations" class="btn-primary">My Registrations</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn-primary">Login</a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <h2 class="stats-title">Our Impact</h2>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number" data-target="@Model.TotalRegisteredUsers">0</div>
+            <div class="stat-label">Registered Donors</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="@Model.TotalCampaignRegistrations">0</div>
+            <div class="stat-label">Campaign Registrations</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="@Model.TotalActiveCampaigns">0</div>
+            <div class="stat-label">Active Campaigns</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Available Support</div>
+        </div>
+    </div>
+</section>
+
+<section class="why-donate">
+    <div class="why-donate-content">
+        <h2 class="section-heading">Why Donate Blood?</h2>
+        <ul class="why-donate-list">
+            <li>
+                <span class="icon-check"></span>
+                <span>Save lives and make a real difference in your community</span>
+            </li>
+            <li>
+                <span class="icon-check"></span>
+                <span>Free health screening with every donation</span>
+            </li>
+            <li>
+                <span class="icon-check"></span>
+                <span>Help patients with cancer, chronic diseases, and traumatic injuries</span>
+            </li>
+            <li>
+                <span class="icon-check"></span>
+                <span>It's safe, quick, and easy - the entire process takes about an hour</span>
+            </li>
+            <li>
+                <span class="icon-check"></span>
+                <span>One donation can save up to three lives</span>
+            </li>
+        </ul>
+    </div>
+    <div class="why-donate-image">
+        <img src="~/images/why-donate.jpg" alt="Why Donate Blood" />
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            const animateCounter = (counter) => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + '+';
+                    }
+                };
+                
+                updateCounter();
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+}
