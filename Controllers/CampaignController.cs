@@ -154,5 +154,87 @@ namespace BloodConnect_Jordan.Controllers
 
             return View(registrations);
         }
+
+        // CANCEL REGISTRATION - GET CONFIRMATION
+        [Authorize]
+        public IActionResult CancelRegistrationConfirm(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            
+            var registration = _context.VolunteerRegistrations
+                .Include(vr => vr.Campaign)
+                .FirstOrDefault(vr => vr.RegistrationId == id && vr.UserId == userId);
+
+            if (registration == null)
+            {
+                TempData["ErrorMessage"] = "Registration not found.";
+                return RedirectToAction(nameof(MyRegistrations));
+            }
+
+            if (registration.Campaign != null && registration.Campaign.CampaignDate < DateTime.Now)
+            {
+                TempData["ErrorMessage"] = "Cannot cancel registration for a completed campaign.";
+                return RedirectToAction(nameof(MyRegistrations));
+            }
+
+            return View(registration);
+        }
+
+        // CANCEL REGISTRATION - POST
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelRegistration(int registrationId)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            
+            var registration = _context.VolunteerRegistrations
+                .Include(vr => vr.Campaign)
+                .Include(vr => vr.User)
+                .FirstOrDefault(vr => vr.RegistrationId == registrationId && vr.UserId == userId);
+
+            if (registration == null)
+            {
+                TempData["ErrorMessage"] = "Registration not found.";
+                return RedirectToAction(nameof(MyRegistrations));
+            }
+
+            if (registration.Campaign != null && registration.Campaign.CampaignDate < DateTime.Now)
+            {
+                TempData["ErrorMessage"] = "Cannot cancel registration for a completed campaign.";
+                return RedirectToAction(nameof(MyRegistrations));
+            }
+
+            try
+            {
+                _context.VolunteerRegistrations.Remove(registration);
+                _context.SaveChanges();
+
+                if (registration.User != null && registration.Campaign != null)
+                {
+                    try
+                    {
+                        await _emailService.SendCampaignCancellationEmailAsync(
+                            registration.User.Email,
+                            registration.User.Name,
+                            registration.Campaign.CampaignName,
+                            registration.Campaign.CampaignDate
+                        );
+                    }
+                    catch (Exception emailEx)
+                    {
+                        Console.WriteLine($"Failed to send cancellation email: {emailEx.Message}");
+                    }
+                }
+
+                TempData["SuccessMessage"] = "Registration cancelled successfully.";
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"An error occurred: {ex.Message}";
+            }
+
+            return RedirectToAction(nameof(MyRegistrations));
+        }
     }
 }

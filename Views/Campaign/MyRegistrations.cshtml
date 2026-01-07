@@ -5,6 +5,20 @@
 
 <h1 class="page-title">My Campaign Registrations</h1>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-message">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="error-message">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
 @if (Model.Any())
 {
     <div class="campaigns-grid">
@@ -29,19 +43,25 @@
                     <strong>Required Blood Types:</strong> @string.Join(", ", registration.Campaign?.RequiredBloodTypes ?? Array.Empty<string>())
                 </p>
 
-                <div style="margin-top: 1rem;">
-
+                <div class="campaign-status">
                     @if (registration.Campaign?.CampaignDate > DateTime.Now)
                     {
-                        <span style="color: #2a7c2a; font-weight: 600;">Upcoming</span>
+                        <span class="status-upcoming">Upcoming</span>
                     }
                     else
                     {
-                        <span style="color: #666; font-weight: 600;">Completed</span>
+                        <span class="status-completed">Completed</span>
                     }
                 </div>
 
-                <a asp-action="Details" asp-route-id="@registration.Campaign?.CampaignId" class="btn-details">View Details</a>
+                <div class="registration-actions">
+                    <a asp-action="Details" asp-route-id="@registration.Campaign?.CampaignId" class="btn-details">View Details</a>
+                    
+                    @if (registration.Campaign?.CampaignDate > DateTime.Now)
+                    {
+                        <a asp-action="CancelRegistrationConfirm" asp-route-id="@registration.RegistrationId" class="btn-cancel">Cancel Registration</a>
+                    }
+                </div>
             </div>
         }
     </div>

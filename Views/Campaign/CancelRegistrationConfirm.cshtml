@@ -1,0 +1,66 @@
+@model BloodConnectJordan.Models.VolunteerRegistration
+@{
+    ViewData["Title"] = "Cancel Registration";
+}
+
+<div class="campaign-details">
+    <h1 class="detail-title">Cancel Campaign Registration</h1>
+
+    <div class="warning-message">
+        <p style="margin: 0; font-size: 1.1rem;"><strong>?? Are you sure you want to cancel your registration?</strong></p>
+    </div>
+
+    <div style="background-color: #f9f9f9; padding: 2rem; border-radius: 8px; margin: 2rem 0;">
+        <h2 style="color: #c41e3a; margin-bottom: 1.5rem;">Campaign Details</h2>
+        
+        <div class="detail-section">
+            <strong class="detail-label">Campaign Name:</strong>
+            <p class="detail-value">@Model.Campaign?.CampaignName</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Date:</strong>
+            <p class="detail-value">@Model.Campaign?.CampaignDate</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Location:</strong>
+            <p class="detail-value">@Model.Campaign?.CenterName, @Model.Campaign?.City</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Registered On:</strong>
+            <p class="detail-value">@Model.RegisteredAt</p>
+        </div>
+
+        <div class="detail-section">
+            <strong class="detail-label">Required Blood Types:</strong>
+            <ul class="blood-types-list">
+                @if (Model.Campaign?.RequiredBloodTypes != null)
+                {
+                    @foreach (var bloodType in Model.Campaign.RequiredBloodTypes)
+                    {
+                        <li class="blood-type-badge">@bloodType</li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div style="background-color: #fff3cd; border: 1px solid #ffc107; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <p style="margin: 0; color: #856404;">
+            <strong>Note:</strong> Once you cancel this registration, you will need to register again if you change your mind. 
+            A cancellation confirmation email will be sent to you.
+        </p>
+    </div>
+
+    <form asp-action="CancelRegistration" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="registrationId" value="@Model.RegistrationId" />
+        
+        <div class="btn-group" style="justify-content: center; margin-top: 2rem;">
+            <button type="submit" class="btn-primary" style="background-color: #c41e3a;">Yes, Cancel Registration</button>
+            <a asp-action="MyRegistrations" class="btn-secondary">No, Keep Registration</a>
+        </div>
+    </form>
+</div>
